@@ -69,30 +69,31 @@ class Settings:
     llm_temperature: float = 0.7
     llm_timeout: float = 30.0
 
+    # dynamic: the anger changes with the teacher's strategies (main mode); fixed: it stays at one level (first stage).
+    anger_mode: str = "dynamic"           # dynamic (the anger changes, default) | fixed (first stage)
+    fixed_level: int = 3                  # parent's anger level 1-5 when ANGER_MODE=fixed
+
     # Components. "auto" = best available backend, with an offline fallback.
+    planner_backend: str = "auto"         # auto | rules | procot (ProCoT needs a language model)
     vanilla_backend: str = "auto"         # auto | template | llm
     rewriter_backend: str = "auto"        # auto | rules | llm | seq2seq
     rewriter_llm_model: str = ""          # optional separate model for the harsh rewrite (same provider)
     rewriter_model_dir: str = str(MODELS_DIR / "rewriter")
     classifier_backend: str = "auto"      # auto | rules | ml | llm
     classifier_model_path: str = str(MODELS_DIR / "strategy_clf.joblib")
-    meter_backend: str = "lexicon"        # lexicon | hf | llm
-    hf_emotion_model: str = "j-hartmann/emotion-english-distilroberta-base"
+    meter_backend: str = "lexicon"        # lexicon | trained | llm (anger is measured per sentence)
+    sentence_model_path: str = str(MODELS_DIR / "sentence_anger.joblib")
+    sentiment_check: bool = False         # reject rewrites that VADER finds more positive than the vanilla sentence
 
     # Safety of generated sentences.
     allow_mild_profanity: bool = False    # damn, hell, crap
-    allow_strong_insults: bool = False    # idiot, stupid, moron
+    allow_strong_insults: bool = False    # idiot, stupid, liar
 
     # Generation and conversation.
     rewrite_candidates: int = 4
     teacher_anger_threshold: float = 5.0
     max_minutes: float = 8.0              # 0 = no time limit
     seed: int | None = None
-
-    # Voice (optional).
-    stt_backend: str = "none"             # none | faster-whisper
-    tts_backend: str = "none"             # none | gtts | pyttsx3
-    whisper_model: str = "base.en"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -104,6 +105,9 @@ class Settings:
             llm_api_key=_env("LLM_API_KEY"),
             llm_temperature=_env_float("LLM_TEMPERATURE", 0.7),
             llm_timeout=_env_float("LLM_TIMEOUT", 30.0),
+            anger_mode=_env("ANGER_MODE", "dynamic").lower() or "dynamic",
+            fixed_level=min(5, max(1, _env_int("FIXED_LEVEL", 3) or 3)),
+            planner_backend=_env("PLANNER_BACKEND", "auto"),
             vanilla_backend=_env("VANILLA_BACKEND", "auto"),
             rewriter_backend=_env("REWRITER_BACKEND", "auto"),
             rewriter_llm_model=_env("REWRITER_LLM_MODEL"),
@@ -111,16 +115,14 @@ class Settings:
             classifier_backend=_env("CLASSIFIER_BACKEND", "auto"),
             classifier_model_path=_env("CLASSIFIER_MODEL_PATH", str(MODELS_DIR / "strategy_clf.joblib")),
             meter_backend=_env("METER_BACKEND", "lexicon"),
-            hf_emotion_model=_env("HF_EMOTION_MODEL", "j-hartmann/emotion-english-distilroberta-base"),
+            sentence_model_path=_env("SENTENCE_MODEL_PATH", str(MODELS_DIR / "sentence_anger.joblib")),
+            sentiment_check=_env_bool("SENTIMENT_CHECK", False),
             allow_mild_profanity=_env_bool("ALLOW_MILD_PROFANITY", False),
             allow_strong_insults=_env_bool("ALLOW_STRONG_INSULTS", False),
             rewrite_candidates=_env_int("REWRITE_CANDIDATES", 4) or 4,
             teacher_anger_threshold=_env_float("TEACHER_ANGER_THRESHOLD", 5.0),
             max_minutes=_env_float("MAX_MINUTES", 8.0),
             seed=_env_int("SEED", None),
-            stt_backend=_env("STT_BACKEND", "none"),
-            tts_backend=_env("TTS_BACKEND", "none"),
-            whisper_model=_env("WHISPER_MODEL", "base.en"),
         )
 
     @property

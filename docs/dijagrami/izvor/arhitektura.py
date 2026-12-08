@@ -103,25 +103,25 @@ def build():
     fig.legend.append(f'<text x="{LX + 24}" y="{LY + 38}" font-size="19" font-weight="700" fill="#111827">Legenda</text>')
     groups = {
         "P": ("Podaci i priprema", [
-            "ESConv (strategije S1–S8)", "ParaDetox (uvredljivo – neutralno)", "APPDIA (uvredljivo – neutralno)",
-            "Naši školski parovi vanila → grubo", "Obrtanje parova, filtriranje, nivo",
+            "ESConv (strategije, Δ ljutnje)", "ParaDetox (uvredljivo – neutralno)", "APPDIA (uvredljivo – neutralno)",
+            "Naši parovi i TPCC (prevedeno)", "Obrtanje parova, filtriranje, nivo",
             "Klasifikator i relacija redosleda"]),
         "1": ("Sloj 1 – tok i sadržaj", [
-            "Replika nastavnika (tekst ili glas)", "Govor u tekst (opciono)",
-            "Prepoznavanje strategija (S1–S8, A1–A3)", "Provera fokusa (tema, izlazak iz uloge)",
-            "Pritužbe: saslušana, rešena, predlog", "Stanje razgovora", "Obrazac razgovora: pravila toka",
+            "Replika nastavnika (tekst)", "Govor u tekst (na kraju razvoja)",
+            "Strategije po rečenici (jezički model)", "Provera fokusa (tema, izlazak iz uloge)",
+            "Pritužbe: saslušana, rešena, predlog", "Stanje razgovora", "Pravila toka ili ProCoT",
             "Sledeći potez roditelja", "Scenario: persona, činjenice, pritužbe", "Grube smernice za potez"]),
         "2": ("Sloj 2 – emocija chatbota (ljutnja)", [
-            "Model ljutnje (Δ po strategiji)", "Ljutnja roditelja (0–10)", "Ciljni nivo ljutnje (1–5)",
+            "Model ljutnje (Δ proveren na ESConv)", "Ljutnja roditelja (0–10)", "Ciljni nivo ljutnje (1–5)",
             "Jezički model: vanila rečenica", "Parovi vanila → grubo (primeri)",
-            "Poseban model: gruba rečenica", "Provera: merač, bezbednost, fokus", "Replika roditelja",
-            "Tekst u govor (opciono)"]),
+            "Poseban model: gruba rečenica", "Provera po rečenici: merač, bezbednost, fokus", "Replika roditelja",
+            "Tekst u govor (na kraju razvoja)"]),
         "3": ("Sloj 3 – merenje ljutnje nastavnika", [
-            "Merač ljutnje (rečnik i znaci u tekstu)", "Ljutnja nastavnika po replici"]),
+            "Merač ljutnje po rečenici", "Ljutnja nastavnika po rečenici"]),
         "E": ("Uloga 2 – evaluator", [
-            "Zapis razgovora", "Ishod i rešene pritužbe", "Kriva ljutnje roditelja", "Smirenost nastavnika",
-            "Redosled strategija (ESConv)", "Fokus na temi", "Provera simulatora (pogođen nivo)", "Ocena 0–100",
-            "Povratna informacija po replikama", "Preporučene kartice"]),
+            "Zapis razgovora", "Ishod i rešene pritužbe", "Kriva ljutnje roditelja", "Smirenost i samopouzdanje",
+            "Faze (TPCC) i redosled (ESConv)", "Fokus na temi", "Provera simulatora (pogođen nivo)", "Ocena 0–100",
+            "Povratna informacija po rečenicama", "Preporučene kartice"]),
     }
     shape_of = {k: n["shape"] for k, n in N.items()}
     ROW, HEAD = 22.5, 36
@@ -174,9 +174,9 @@ def build():
             f'marker-end="url(#{fig.marker(st["color"])})"/>'
             f'<text x="{c2x + 33}" y="{y}" dy="0.36em" font-size="14" fill="#1f2937">{label}</text>')
         y += ROW
-    y += 8
+    y += 8 + 58  # below row 23 of the first column, whose label is long
     for line in ["Uloga 1 (simulator ljutog roditelja): slojevi 1 i 2.",
-                 "Sloj 3 utiče na ljutnju roditelja i na ocenu.",
+                 "Sloj 3 ulazi u ocenu i podiže ljutnju roditelja.",
                  "Deblja strelica polazi od zone ili ulazi u zonu."]:
         fig.legend.append(f'<text x="{c2x}" y="{y}" dy="0.36em" font-size="13" fill="#6b7280">{esc(line)}</text>')
         y += 18

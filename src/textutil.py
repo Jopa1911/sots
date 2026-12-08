@@ -6,7 +6,9 @@ import re
 from functools import lru_cache
 
 _APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "`": "'"})
-_SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+# Split after . ! ? but not after a title or a common abbreviation ("Mr. Markovic", "e.g. this").
+_SENTENCE_SPLIT = re.compile(r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bProf\.)(?<!\be\.g\.)"
+                             r"(?<!\bE\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+")
 _TOKEN = re.compile(r"[a-z0-9]+")
 
 

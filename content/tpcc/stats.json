@@ -1,0 +1,89 @@
+{
+  "source": "TPCC (Hallmen et al., LREC 2026), gold_standard.csv",
+  "speakers": {
+    "teacher": 3119,
+    "parent": 2818
+  },
+  "phases": {
+    "conversations": 59,
+    "sentences": 5934,
+    "sentences_per_conversation": 100.6,
+    "share_of_sentences": {
+      "Beginning": 0.131,
+      "Informational": 0.304,
+      "Argumentative": 0.35,
+      "Decision-Making": 0.1,
+      "Concluding": 0.115
+    },
+    "present_in_conversations": {
+      "Beginning": 1.0,
+      "Informational": 1.0,
+      "Argumentative": 1.0,
+      "Decision-Making": 0.983,
+      "Concluding": 1.0
+    },
+    "mean_first_position": {
+      "Beginning": 0.0,
+      "Informational": 0.137,
+      "Argumentative": 0.419,
+      "Decision-Making": 0.759,
+      "Concluding": 0.864
+    },
+    "first_occurrence_in_canonical_order": 0.983,
+    "never_returns_to_an_earlier_phase": 0.356,
+    "top_transitions": {
+      "Informational -> Argumentative": 93,
+      "Argumentative -> Decision-Making": 75,
+      "Beginning -> Informational": 70,
+      "Decision-Making -> Concluding": 70,
+      "Argumentative -> Informational": 34,
+      "Decision-Making -> Argumentative": 17,
+      "Concluding -> Decision-Making": 14,
+      "Informational -> Beginning": 12
+    }
+  },
+  "techniques": {
+    "counts": {
+      "Verbalizing": 485,
+      "Structuring": 228,
+      "Paraphrasing": 191
+    },
+    "sublabels": {
+      "Undefined attention reaction": 285,
+      "Structuring": 228,
+      "Paraphrasing": 191,
+      "Statement": 85,
+      "Further question": 70,
+      "Clarifying question": 45
+    },
+    "per_conversation": {
+      "Verbalizing": 8.2,
+      "Structuring": 3.9,
+      "Paraphrasing": 3.2
+    },
+    "share_of_teacher_sentences": 0.29,
+    "phase_of_technique": {
+      "Paraphrasing": {
+        "Beginning": 0.037,
+        "Informational": 0.547,
+        "Argumentative": 0.295,
+        "Decision-Making": 0.058,
+        "Concluding": 0.063
+      },
+      "Structuring": {
+        "Beginning": 0.289,
+        "Informational": 0.149,
+        "Argumentative": 0.228,
+        "Decision-Making": 0.105,
+        "Concluding": 0.228
+      },
+      "Verbalizing": {
+        "Beginning": 0.116,
+        "Informational": 0.442,
+        "Argumentative": 0.318,
+        "Decision-Making": 0.093,
+        "Concluding": 0.027
+      }
+    }
+  }
+}

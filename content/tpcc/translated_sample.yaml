@@ -1,0 +1,957 @@
+# English translations of a sample of TPCC sentences (Hallmen et al., 2026; https://github.com/saveli/tpcc).
+# TPCC: 59 simulated German teacher-parent counselling conversations, annotated sentence by sentence with the
+# phase and, for teacher sentences, the communication technique. The original German text is not stored here.
+# Sample (seed 7): teacher sentences with each technique (Verbalizing by subtype, Paraphrasing, Structuring),
+# teacher sentences without a technique, and 12 parent sentences per phase. Translated into English with a
+# language model; names of people are kept. `id` = conversation_id-sentence_id in data/gold_standard.csv.
+# Checked against the TPCC labels (and translated again with --llm) by data/translate_tpcc_sample.py.
+# Used by data/check_tpcc_sample.py (technique recognition and the parent's anger per phase), as examples on the
+# learning cards and in the prompt of the language-model classifier.
+# License: CC BY-NC-SA 4.0, like TPCC; this file is shared under the same license.
+
+sentences:
+- id: 022-89
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Mrs. Finke, I can hear worry in your message.
+- id: 025-114
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Yes, I can hear a lot of frustration from you about Emil's performance.
+- id: 003-285
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: So, am I understanding you correctly.
+- id: 011-504
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Okay, I fully understand your confusion about this.
+- id: 035-284
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I can sense your concern; unfortunately the parents of the other children also hear about Michel's pranks, because
+    the children enjoy them too.
+- id: 018-144
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I can see that you are worried about this.
+- id: 036-249
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: So from your point of view I can already say that I see this situation weighs on you and that it is definitely a difficult
+    point for you.
+- id: 014-254
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: You are very worried that David might have dyslexia, aren't you?
+- id: 005-360
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Right, I can definitely hear a lot of anger in what you are saying.
+- id: 020-69
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Okay, yes, I can hear that you are worried; could you describe the problem in more detail?
+- id: 042-99
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Yes, I do understand your concern.
+- id: 016-139
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I can imagine that something like this is very stressful!
+- id: 059-714
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I am very grateful for all your commitment.
+- id: 015-524
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: So I am hearing from you that this might have something to do with fear.
+- id: 026-39
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I am glad to hear that!
+- id: 013-214
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: And I have the feeling that Emil is under a lot of pressure.
+- id: 028-119
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I am really sorry that this happened.
+- id: 023-204
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I can hear that you are very worried about your son.
+- id: 007-469
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: I can still tell that you feel a little unsure.
+- id: 024-59
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Statement
+  en: Okay, I can hear your worry that David might have a reading and spelling difficulty.
+- id: 034-94
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: I definitely understand your frustration; I can really relate to it.
+- id: 016-314
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Is that an acceptable way forward for you?
+- id: 015-139
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Is that right?
+- id: 012-334
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Have you noticed anything unusual here?
+- id: 012-204
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Do you feel that the length of the words in the stories might be causing a difficulty?
+- id: 039-104
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: So he shows this behaviour at home as well?
+- id: 059-234
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: And it is no longer important to you that Samara learns to swim?
+- id: 052-34
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Julian is a very intelligent and curious pupil; do you see it that way too?
+- id: 011-739
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Is that okay for you?
+- id: 020-109
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Do you read and write a lot with David?
+- id: 012-244
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Does David do that at home too?
+- id: 059-594
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Do you feel a bit more confident about the safety now, or still not?
+- id: 022-264
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Would you agree with that?
+- id: 030-69
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: Did Michl tell you anything else?
+- id: 049-224
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Clarifying question
+  en: And that is the feeling you want?
+- id: 043-124
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: How does that work for him?
+- id: 017-384
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Yes, and what would you wish for, so that things get a bit better and the family atmosphere does not suffer so much?
+- id: 035-119
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Or why he locked me in?
+- id: 036-309
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Do you see it that way too?
+- id: 028-54
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: I hope that is not a problem for you.
+- id: 009-379
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Is the transition to secondary school a big topic for you?
+- id: 037-159
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Would you perhaps have a suggestion yourself about what consequence would be appropriate in this situation?
+- id: 059-589
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: How would that make you feel?
+- id: 035-274
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Would you perhaps be willing to talk to Michel about it again at home?
+- id: 043-54
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: What exactly did Michl tell you about the incident?
+- id: 039-134
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Do you feel he understands why he should not play pranks on others?
+- id: 009-204
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: So what feelings are attached to the topic of school at home at the moment?
+- id: 010-84
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Would you be willing to tell me in which situations you notice this most?
+- id: 021-79
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: What news do you have?
+- id: 039-209
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Do you have any other questions?
+- id: 010-39
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: What would you like to tell me?
+- id: 009-199
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: How is school being handled at home at the moment?
+- id: 049-424
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: What do you think of this suggestion?
+- id: 020-179
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: Is there perhaps a chance that one of your other children would agree to read a short story with him?
+- id: 031-229
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Further question
+  en: So do you know how he feels about it?
+- id: 015-104
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Mhm.
+- id: 040-509
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Mhm, mhm.
+- id: 040-444
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Mhm.
+- id: 058-74
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Thank you very much for your input.
+- id: 038-89
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Okay.
+- id: 059-134
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Okay, good.
+- id: 011-229
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Exactly.
+- id: 009-189
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Yes, okay.
+- id: 017-524
+  speaker: teacher
+  technique: Verbalizing
+  subtype: Undefined attention reaction
+  en: Of course.
+- id: 003-320
+  speaker: teacher
+  technique: Paraphrasing
+  en: In your view, and then he gets worse marks at school?
+- id: 024-304
+  speaker: teacher
+  technique: Paraphrasing
+  en: Regular practice is meant to improve David's reading and spelling.
+- id: 036-164
+  speaker: teacher
+  technique: Paraphrasing
+  en: Okay, so if I understand correctly, the transition matters a lot to you, you want Michael to go to the academic track,
+    and I assume it is also a topic at home; what is the situation like at home?
+- id: 024-299
+  speaker: teacher
+  technique: Paraphrasing
+  en: He can first read it together with you and then on his own.
+- id: 048-94
+  speaker: teacher
+  technique: Paraphrasing
+  en: Neither you nor your son understand how this grade came about.
+- id: 012-329
+  speaker: teacher
+  technique: Paraphrasing
+  en: You said you also noticed that he mixes up some letters.
+- id: 053-509
+  speaker: teacher
+  technique: Paraphrasing
+  en: Maybe you can suggest how we should proceed now?
+- id: 033-119
+  speaker: teacher
+  technique: Paraphrasing
+  en: If I understand you correctly, you take his pranks at home rather calmly and deal with them that way.
+- id: 027-659
+  speaker: teacher
+  technique: Paraphrasing
+  en: Let me sum up once more, Mrs. Svensson.
+- id: 040-464
+  speaker: teacher
+  technique: Paraphrasing
+  en: So you agree with my suggestion.
+- id: 047-264
+  speaker: teacher
+  technique: Paraphrasing
+  en: Right, so you are saying we should practise more, but at a good level, is that right?
+- id: 016-89
+  speaker: teacher
+  technique: Paraphrasing
+  en: So you have come to me so that in the next half hour we can discuss the next steps for your son's reading development,
+    do I see that correctly?
+- id: 015-244
+  speaker: teacher
+  technique: Paraphrasing
+  en: Okay, so you have already said that you do a lot with Emil.
+- id: 042-464
+  speaker: teacher
+  technique: Paraphrasing
+  en: Yes, then perhaps we leave it for now that you think it over, that you look at it more closely with Michel, especially
+    in German, and then in two or three weeks we can talk on the phone again, see how everything has developed and check
+    where things stand, okay?
+- id: 059-244
+  speaker: teacher
+  technique: Paraphrasing
+  en: Okay, you think yourself that it would make sense, but that it is too dangerous at school.
+- id: 034-99
+  speaker: teacher
+  technique: Paraphrasing
+  en: And if I understood correctly, the big problem is mainly at home.
+- id: 026-119
+  speaker: teacher
+  technique: Paraphrasing
+  en: Do I understand correctly that David reads a lot on his own at home?
+- id: 053-349
+  speaker: teacher
+  technique: Paraphrasing
+  en: So in the second term you will get grades, right?
+- id: 018-264
+  speaker: teacher
+  technique: Paraphrasing
+  en: And you said that David is allowed to choose the stories himself?
+- id: 051-124
+  speaker: teacher
+  technique: Paraphrasing
+  en: So I see that you think Daniel simply has a harder time because of the separation.
+- id: 031-244
+  speaker: teacher
+  technique: Paraphrasing
+  en: So your father is not around much at home?
+- id: 019-194
+  speaker: teacher
+  technique: Paraphrasing
+  en: And right, you said that he wants to go to university.
+- id: 058-79
+  speaker: teacher
+  technique: Paraphrasing
+  en: Do I understand correctly that she focuses a lot on her free time?
+- id: 053-409
+  speaker: teacher
+  technique: Paraphrasing
+  en: So she should not do her homework together with Luisa.
+- id: 033-189
+  speaker: teacher
+  technique: Paraphrasing
+  en: So it does not bother you at home, but you agree with me that his behaviour is not appropriate at school.
+- id: 007-159
+  speaker: teacher
+  technique: Paraphrasing
+  en: Okay, so I am hearing that you are very worried about Emil, especially now with the transition, because it is already
+    February and the transition is in May.
+- id: 029-279
+  speaker: teacher
+  technique: Paraphrasing
+  en: Okay, I am also hearing a little that this is a general topic at home.
+- id: 013-519
+  speaker: teacher
+  technique: Paraphrasing
+  en: You will talk to Emil again.
+- id: 053-579
+  speaker: teacher
+  technique: Paraphrasing
+  en: Right, just making sure that it really happens at home.
+- id: 010-164
+  speaker: teacher
+  technique: Paraphrasing
+  en: I am also glad to hear that you read books with him that match his interests.
+- id: 021-569
+  speaker: teacher
+  technique: Structuring
+  en: Yes, so Mrs. Stolze, as I said, we still have time until the transition report.
+- id: 026-264
+  speaker: teacher
+  technique: Structuring
+  en: Right, you could for example ask David how he reads at school and ask him to show you.
+- id: 007-69
+  speaker: teacher
+  technique: Structuring
+  en: So we have roughly five to eight minutes to talk about your concern.
+- id: 032-224
+  speaker: teacher
+  technique: Structuring
+  en: Do you think that would suit Michl?
+- id: 008-284
+  speaker: teacher
+  technique: Structuring
+  en: I would like to watch this in class for a few more weeks and see how it develops.
+- id: 051-734
+  speaker: teacher
+  technique: Structuring
+  en: We will stay in touch.
+- id: 033-109
+  speaker: teacher
+  technique: Structuring
+  en: Are there sometimes consequences for Michl when he does not follow the rules at home?
+- id: 032-179
+  speaker: teacher
+  technique: Structuring
+  en: Still, we should agree on a suitable consequence.
+- id: 027-249
+  speaker: teacher
+  technique: Structuring
+  en: Why do you think that Michel absolutely has to go to the academic track?
+- id: 031-149
+  speaker: teacher
+  technique: Structuring
+  en: That is why it is really good that we are talking about this today.
+- id: 019-569
+  speaker: teacher
+  technique: Structuring
+  en: So first we try to find some balance, and then in two weeks we can meet again and talk about it.
+- id: 025-304
+  speaker: teacher
+  technique: Structuring
+  en: Yes, you mentioned yourself earlier that we write a lot of tests at school.
+- id: 008-214
+  speaker: teacher
+  technique: Structuring
+  en: I would suggest that I plan a few minutes of reading time in the morning circle, where every child can regularly practise
+    reading aloud.
+- id: 033-169
+  speaker: teacher
+  technique: Structuring
+  en: 'Let me sum up what we have worked out so far: Michl''s behaviour does not bother you at home. At school it is not
+    acceptable at all, for several reasons.'
+- id: 022-39
+  speaker: teacher
+  technique: Structuring
+  en: We have about 15 minutes for this chat.
+- id: 020-259
+  speaker: teacher
+  technique: Structuring
+  en: So to sum up again, is it all right with you if I practise writing b and d with him more intensively and try to bring
+    his interests into the reading lessons more?
+- id: 034-34
+  speaker: teacher
+  technique: Structuring
+  en: I am very glad you came to me with your concern, and I would like to take the next eight minutes to talk with you
+    about it.
+- id: 008-369
+  speaker: teacher
+  technique: Structuring
+  en: I would then contact you again in a few weeks, when I think enough time has passed to talk about how David is doing.
+- id: 015-409
+  speaker: teacher
+  technique: Structuring
+  en: 'That we perhaps concentrate on this: okay, now we prepare for the next test, we prepare for the next test, and not
+    the transition, the transition, the transition.'
+- id: 011-64
+  speaker: teacher
+  technique: Structuring
+  en: Could you briefly tell me again what your concern is?
+- id: 043-179
+  speaker: teacher
+  technique: Structuring
+  en: If that does not work, I will get back to you and then we will have to look for another solution.
+- id: 032-139
+  speaker: teacher
+  technique: Structuring
+  en: How exactly do you deal with the pranks at home?
+- id: 024-119
+  speaker: teacher
+  technique: Structuring
+  en: To start, I would like to ask you a few questions so that I learn more about the current situation.
+- id: 011-264
+  speaker: teacher
+  technique: Structuring
+  en: Have you talked with him about this often?
+- id: 025-44
+  speaker: teacher
+  technique: Structuring
+  en: How can I help you in the next five minutes?
+- id: 014-104
+  speaker: teacher
+  technique: Structuring
+  en: Oh, I see, then we have a clear goal for today.
+- id: 003-720
+  speaker: teacher
+  technique: Structuring
+  en: 'Then, to sum up: you will talk to Emil at home and tell him that there are other ways to get the university entrance
+    qualification.'
+- id: 002-614
+  speaker: teacher
+  technique: Structuring
+  en: One possible solution I would like to suggest is that we just think hypothetically about Emil going to the intermediate
+    secondary school.
+- id: 011-839
+  speaker: teacher
+  technique: Structuring
+  en: And then I would say we meet again in two weeks.
+- id: 016-309
+  speaker: teacher
+  technique: Structuring
+  en: 'So the next steps to support David are: first do the test, then practise specifically, stay in touch, and at the
+    end of the school year decide whether a dyslexia assessment is needed.'
+- id: 044-259
+  speaker: teacher
+  technique: none
+  en: 'Right, that is what I notice at school, as I already said: in class he knows everything, but then in the test situation
+    he cannot show it.'
+- id: 036-634
+  speaker: teacher
+  technique: none
+  en: Okay, great, Mrs. Frenzer, thank you for the conversation and have a lovely day.
+- id: 034-214
+  speaker: teacher
+  technique: none
+  en: That has to be clear.
+- id: 036-284
+  speaker: teacher
+  technique: none
+  en: Still, I have to say that I do see that written tests are hard for him at the moment.
+- id: 056-459
+  speaker: teacher
+  technique: none
+  en: Of course that is something we still have to sort out.
+- id: 007-449
+  speaker: teacher
+  technique: none
+  en: I will pay explicit attention to that in class and watch Emil closely over the next weeks.
+- id: 058-224
+  speaker: teacher
+  technique: none
+  en: Above all, it is important that someone checks that the homework gets done.
+- id: 009-404
+  speaker: teacher
+  technique: none
+  en: Maybe we could agree on this, or how would you feel about us taking the transition topic down a notch for the next
+    two weeks?
+- id: 052-164
+  speaker: teacher
+  technique: none
+  en: If we find an option that everyone is happy with, I am willing to have him moved up a year straight away.
+- id: 049-594
+  speaker: teacher
+  technique: none
+  en: So there was no bad intention on her part.
+- id: 006-272
+  speaker: teacher
+  technique: none
+  en: Has anything changed in his surroundings recently?
+- id: 004-693
+  speaker: teacher
+  technique: none
+  en: I would just say that this week we are writing the maths test on Wednesday.
+- id: 016-294
+  speaker: teacher
+  technique: none
+  en: Okay, then it would be great if we could meet in person at school on Thursday at 12 noon and discuss everything else.
+- id: 007-274
+  speaker: teacher
+  technique: none
+  en: Once you are at the intermediate school, if you have a good average of, say, 2.0, you can still switch back to the
+    academic track.
+- id: 036-389
+  speaker: teacher
+  technique: none
+  en: Just because Michi does not go to the academic track now does not mean he cannot get his university entrance qualification
+    later.
+- id: 007-39
+  speaker: teacher
+  technique: none
+  en: Can you hear me well?
+- id: 007-419
+  speaker: teacher
+  technique: none
+  en: Personally, what matters to me is...
+- id: 006-602
+  speaker: teacher
+  technique: none
+  en: On the one hand, he could of course always go to the homework club in the afternoon.
+- id: 056-744
+  speaker: teacher
+  technique: none
+  en: The children are in fourth grade now, and especially when they move on to secondary school there will always be conflicts;
+    there will be conflicts in life, and it is always good to know how to deal with them.
+- id: 019-49
+  speaker: teacher
+  technique: none
+  en: I can see a wall poster in your background.
+- id: 035-454
+  speaker: teacher
+  technique: none
+  en: Have a nice day too, see you soon, Mrs. Svensson.
+- id: 042-334
+  speaker: teacher
+  technique: none
+  en: And he is very interested in that.
+- id: 002-949
+  speaker: teacher
+  technique: none
+  en: And I would also like to take up the other suggestion.
+- id: 056-354
+  speaker: teacher
+  technique: none
+  en: And that is more the problem.
+- id: 025-309
+  speaker: teacher
+  technique: none
+  en: And as I said, Emil is under immense pressure, especially because of the transition.
+- id: 022-114
+  speaker: teacher
+  technique: none
+  en: This difficulty is noticeable.
+- id: 046-299
+  speaker: teacher
+  technique: none
+  en: That is very kind.
+- id: 009-334
+  speaker: teacher
+  technique: none
+  en: Because I actually have high hopes that Emil can do it, and I know it from the previous years too.
+- id: 059-799
+  speaker: teacher
+  technique: none
+  en: I will clarify this with the other class teacher and then we will see what we can set in motion.
+- id: 056-464
+  speaker: teacher
+  technique: none
+  en: The thing is, if we tackle all the problems at once, it will probably be too much for Felix.
+- id: 002-189
+  speaker: parent
+  phase: Beginning
+  en: So I wanted to talk to you about our son Emil's transition, and apparently his grades are currently too low for the
+    academic track.
+- id: 014-64
+  speaker: parent
+  phase: Beginning
+  en: I have the feeling that he cannot read very well.
+- id: 032-19
+  speaker: parent
+  phase: Beginning
+  en: Hello Mrs. Prysselius, this is Michl's mother, Mrs. Svensson.
+- id: 023-224
+  speaker: parent
+  phase: Beginning
+  en: Well, Emil is supposed to make the transition to the academic track.
+- id: 005-280
+  speaker: parent
+  phase: Beginning
+  en: Yes, before school, at breakfast.
+- id: 008-84
+  speaker: parent
+  phase: Beginning
+  en: Yes, that would be my wish.
+- id: 020-29
+  speaker: parent
+  phase: Beginning
+  en: I am worried about my son David.
+- id: 058-19
+  speaker: parent
+  phase: Beginning
+  en: Good afternoon, Mrs. Kreis, you wrote to me about Luisa's homework.
+- id: 023-149
+  speaker: parent
+  phase: Beginning
+  en: He has developed really well.
+- id: 015-154
+  speaker: parent
+  phase: Beginning
+  en: Now he has only a 4 in the reading test again, and something has to happen.
+- id: 005-255
+  speaker: parent
+  phase: Beginning
+  en: We practise with him at home.
+- id: 015-224
+  speaker: parent
+  phase: Beginning
+  en: Yes, that sounds good, because Emil wants to go to the academic track and of course we support him with all our strength.
+- id: 017-344
+  speaker: parent
+  phase: Informational
+  en: I actually let that depend on Emil.
+- id: 029-314
+  speaker: parent
+  phase: Informational
+  en: We both went to university and Michael should go to university too.
+- id: 036-219
+  speaker: parent
+  phase: Informational
+  en: Then it is always like, yes, yes, yes.
+- id: 002-589
+  speaker: parent
+  phase: Informational
+  en: Everyone wants to go to the academic track, because that is the way to the university entrance qualification and to
+    university.
+- id: 011-109
+  speaker: parent
+  phase: Informational
+  en: My wife practises with him in the afternoons.
+- id: 020-159
+  speaker: parent
+  phase: Informational
+  en: And there are also many books at home from our two other children.
+- id: 029-174
+  speaker: parent
+  phase: Informational
+  en: He knows the great spotted woodpecker, he knows all kinds of birds, he knows all kinds of trees.
+- id: 019-109
+  speaker: parent
+  phase: Informational
+  en: He does his homework really well.
+- id: 004-388
+  speaker: parent
+  phase: Informational
+  en: Training, he enjoys that too.
+- id: 005-450
+  speaker: parent
+  phase: Informational
+  en: Well, but I would not really see Emil as an anxious child.
+- id: 008-94
+  speaker: parent
+  phase: Informational
+  en: By the middle of first grade he could already read almost fluently.
+- id: 002-509
+  speaker: parent
+  phase: Informational
+  en: It must be something else.
+- id: 023-559
+  speaker: parent
+  phase: Argumentative
+  en: He should be able to perform.
+- id: 035-304
+  speaker: parent
+  phase: Argumentative
+  en: I do hope that something like this will not happen again.
+- id: 053-384
+  speaker: parent
+  phase: Argumentative
+  en: Yes, but is that supposed to be my job? That is actually the school's job, isn't it?
+- id: 035-334
+  speaker: parent
+  phase: Argumentative
+  en: Because energy on its own is not a bad personality trait.
+- id: 013-394
+  speaker: parent
+  phase: Argumentative
+  en: Now back to the current situation.
+- id: 003-570
+  speaker: parent
+  phase: Argumentative
+  en: I just do not understand at all.
+- id: 040-359
+  speaker: parent
+  phase: Argumentative
+  en: Won't he miss what you cover in maths and German then?
+- id: 049-429
+  speaker: parent
+  phase: Argumentative
+  en: That is difficult, I have to be honest, because I cannot quite follow it if the phone... I absolutely agree with you
+    that the phone must not disturb the lesson.
+- id: 016-169
+  speaker: parent
+  phase: Argumentative
+  en: I really do not know what else I can do at home.
+- id: 018-229
+  speaker: parent
+  phase: Argumentative
+  en: But I would like us to talk about it again at the end of the school year, because of course I only want the best for
+    David.
+- id: 019-449
+  speaker: parent
+  phase: Argumentative
+  en: Okay, but should we really practise less, then?
+- id: 017-509
+  speaker: parent
+  phase: Argumentative
+  en: The expectations from society are very strong, after all.
+- id: 036-559
+  speaker: parent
+  phase: Decision-Making
+  en: That is a good idea.
+- id: 016-234
+  speaker: parent
+  phase: Decision-Making
+  en: I would also be very grateful for materials!
+- id: 054-189
+  speaker: parent
+  phase: Decision-Making
+  en: If that really does not help, I would think about tutoring again.
+- id: 016-224
+  speaker: parent
+  phase: Decision-Making
+  en: I already try to encourage the fun side, but it is good to know that you consider it important too.
+- id: 044-464
+  speaker: parent
+  phase: Decision-Making
+  en: Well, that would really be, no.
+- id: 053-744
+  speaker: parent
+  phase: Decision-Making
+  en: Okay, yes, we can do that, and then you will get back to me, or how does it work?
+- id: 044-514
+  speaker: parent
+  phase: Decision-Making
+  en: Of course I will keep an eye on that too.
+- id: 018-324
+  speaker: parent
+  phase: Decision-Making
+  en: I hope I can support David with that at home.
+- id: 015-739
+  speaker: parent
+  phase: Decision-Making
+  en: And then maybe we could, yes, let's try it like that for now, and as I said, time is moving on and in May there is
+    not that much time left, but let's say, okay, we will try it with that strategy.
+- id: 027-624
+  speaker: parent
+  phase: Decision-Making
+  en: Yes, it is good that we talked now, because I think that is an option I had not really considered for us yet.
+- id: 031-689
+  speaker: parent
+  phase: Decision-Making
+  en: Okay, and that we just come to terms a little with the idea that it may not be the academic track straight away.
+- id: 059-769
+  speaker: parent
+  phase: Decision-Making
+  en: Sorry, but we are not that far yet.
+- id: 034-459
+  speaker: parent
+  phase: Concluding
+  en: At first we imagined it differently, but maybe this is a better solution now.
+- id: 036-604
+  speaker: parent
+  phase: Concluding
+  en: Yes yes yes yes.
+- id: 020-299
+  speaker: parent
+  phase: Concluding
+  en: Thank you so much for your advice and for being able to help me.
+- id: 032-324
+  speaker: parent
+  phase: Concluding
+  en: Thank you too, have a nice day, Mrs. Prysselius.
+- id: 033-244
+  speaker: parent
+  phase: Concluding
+  en: That is what we will do.
+- id: 022-289
+  speaker: parent
+  phase: Concluding
+  en: See you in two weeks, then!
+- id: 024-349
+  speaker: parent
+  phase: Concluding
+  en: Have a nice day too.
+- id: 013-539
+  speaker: parent
+  phase: Concluding
+  en: Yes, then let's do it that way, and until then I will definitely look into these other options.
+- id: 052-179
+  speaker: parent
+  phase: Concluding
+  en: If it suits you, I would aim for the meeting this week or next.
+- id: 020-294
+  speaker: parent
+  phase: Concluding
+  en: Okay, then we will check in again next month.
+- id: 022-354
+  speaker: parent
+  phase: Concluding
+  en: Thank you very much, the same to you!
+- id: 039-214
+  speaker: parent
+  phase: Concluding
+  en: No, I do not have any other questions.

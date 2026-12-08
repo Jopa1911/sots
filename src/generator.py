@@ -6,8 +6,10 @@
    - RuleRewriter (offline): level-specific word changes, openers and move-specific additions;
    - LLMRewriter: a prompt with examples (our pairs + similar reversed ParaDetox/APPDIA pairs);
    - Seq2SeqRewriter: a fine-tuned model "anger <level>: <vanilla>" -> harsh (data/train_rewriter.py).
-3. AngerPipeline measures every candidate with the anger meter, drops unsafe or off-topic ones and keeps the one
-   whose measured level is closest to the target and that does not repeat what the parent already said.
+3. AngerPipeline checks every candidate SENTENCE BY SENTENCE with the anger meter (a reply is as angry as its
+   angriest sentence), drops unsafe or off-topic candidates (optionally also those that sound more positive than
+   the vanilla sentence, SENTIMENT_CHECK) and keeps the one whose level is closest to the target and that does not
+   repeat what the parent already said.
 """
 
 from __future__ import annotations
@@ -27,6 +29,7 @@ from .levels import band_center, level_for
 from .llm import BaseLLM, LLMError, parse_json
 from .safety import SafetyFilter
 from .scenario import Scenario
+from .sentiment import SentimentCheck
 from .template import ConversationTemplate, Move, fill_slots
 from .textutil import normalize, sentences, tidy
 
@@ -43,11 +46,14 @@ class Candidate:
     level: int = 1
     safe: bool = True
     focused: bool = True
+    sentiment_ok: bool = True
+    sentiment: float | None = None
+    sentence_levels: list[int] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
     @property
     def acceptable(self) -> bool:
-        return self.safe and self.focused
+        return self.safe and self.focused and self.sentiment_ok
 
 
 @dataclass
@@ -62,6 +68,10 @@ class GenerationResult:
     score: float
     level: int
     candidates: list[Candidate] = field(default_factory=list)
+    sentence_levels: list[int] = field(default_factory=list)
+    sentiment: float | None = None
+    vanilla_sentiment: float | None = None
+    thought: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -118,10 +128,11 @@ class VanillaGenerator:
     def guidelines(self, move: Move, slots: dict) -> str:
         return fill_slots(move.guidelines or move.intent, slots)
 
-    def from_llm(self, move: Move, slots: dict, history: list[dict]) -> str | None:
+    def from_llm(self, move: Move, slots: dict, history: list[dict], thought: str = "") -> str | None:
         if self.llm is None or self.mode == "template":
             return None
-        user = (f"Conversation so far:\n{format_history(history)}\n\n"
+        plan = f"Your plan for this turn: {thought}\n" if thought else ""
+        user = (f"Conversation so far:\n{format_history(history)}\n\n{plan}"
                 f"Guideline for your next turn ({move.name}): {self.guidelines(move, slots)}\n"
                 f"Your next turn (neutral):")
         for _ in range(2):
@@ -318,6 +329,7 @@ class AngerPipeline:
         self.meter = meter or LexiconAngerMeter()
         self.safety = safety or SafetyFilter(self.settings.allow_mild_profanity, self.settings.allow_strong_insults)
         self.focus = focus or FocusGuard(scenario)
+        self.sentiment = SentimentCheck()  # recorded for every candidate; a hard check only with SENTIMENT_CHECK
         self.vanilla = VanillaGenerator(template, scenario, llm, self.focus, self.safety, self.rng,
                                         mode=self.settings.vanilla_backend)
         self.rewriters = self._build_rewriters(rewriter_llm or llm)
@@ -339,17 +351,28 @@ class AngerPipeline:
     def rewriter_names(self) -> list[str]:
         return [r.name for r in self.rewriters]
 
-    def evaluate(self, text: str, source: str, move: Move) -> Candidate:
+    def compound(self, text: str) -> float | None:
+        return self.sentiment.compound(text)
+
+    def evaluate(self, text: str, source: str, move: Move, level: int = 1,
+                 vanilla_sentiment: float | None = None) -> Candidate:
+        """Step 3: every sentence is measured; safety, focus and the direction of the sentiment are checked."""
         reading = self.meter.measure(text)
         safety = self.safety.check(text)
         focused, why = self.focus.validate_output(text, move.name)
-        notes = list(safety.reasons) + ([] if focused else [why])
+        sentiment = self.compound(text)
+        sentiment_ok = level <= 1 or not self.settings.sentiment_check or \
+            SentimentCheck.direction_ok(sentiment, vanilla_sentiment)
+        notes = list(safety.reasons) + ([] if focused else [why]) + \
+            ([] if sentiment_ok else ["pozitivnije od vanila rečenice"])
         return Candidate(text=text, source=source, score=reading.score, level=reading.level,
-                         safe=safety.allowed, focused=focused, notes=notes)
+                         safe=safety.allowed, focused=focused, sentiment_ok=sentiment_ok, sentiment=sentiment,
+                         sentence_levels=[r.level for r in reading.sentences], notes=notes)
 
     def rewrite(self, vanilla: str, level: int, move: Move, vanilla_source: str = "given",
-                guidelines: str = "", recent: set[str] | None = None) -> GenerationResult:
+                guidelines: str = "", recent: set[str] | None = None, thought: str = "") -> GenerationResult:
         n = max(1, self.settings.rewrite_candidates)
+        vanilla_sentiment = self.compound(vanilla)
         candidates: list[Candidate] = []
         for rewriter in self.rewriters:
             try:
@@ -359,7 +382,7 @@ class AngerPipeline:
                                             notes=[f"greška: {exc}"]))
                 continue
             for text in texts:
-                candidates.append(self.evaluate(text, rewriter.name, move))
+                candidates.append(self.evaluate(text, rewriter.name, move, level, vanilla_sentiment))
             if any(c.acceptable and c.level == level for c in candidates):
                 break
         good = [c for c in candidates if c.acceptable]
@@ -376,26 +399,32 @@ class AngerPipeline:
         if move.end_with and not text.rstrip("!. ").endswith(move.end_with.rstrip("!. ")):
             ending = move.end_with.rstrip(".") + ("!" if level >= 4 else ".")
             text = f"{text} {ending}"
+            best = self.evaluate(text, best.source, move, level, vanilla_sentiment)
         return GenerationResult(move=move.name, target_level=level, guidelines=guidelines, vanilla=vanilla,
                                 vanilla_source=vanilla_source, text=text, source=best.source,
-                                score=best.score, level=best.level, candidates=candidates)
+                                score=best.score, level=best.level, candidates=candidates,
+                                sentence_levels=best.sentence_levels, sentiment=best.sentiment,
+                                vanilla_sentiment=vanilla_sentiment, thought=thought)
 
     def realize(self, move_name: str, anger: float, slots: dict, history: list[dict] | None = None,
-                level: int | None = None) -> GenerationResult:
+                level: int | None = None, clip: bool = True, thought: str = "") -> GenerationResult:
+        """`level` fixes the target level (fixed mode); `clip` keeps it inside the move's allowed levels."""
         move = self.template.move(move_name)
-        target = self.template.clip_level(move, level if level is not None else level_for(anger))
+        target = level if level is not None else level_for(anger)
+        if clip:
+            target = self.template.clip_level(move, target)
         guidelines = self.vanilla.guidelines(move, slots)
         recent = {normalize(s) for item in (history or [])[-6:] if item.get("role") == "parent"
                   for s in sentences(item.get("text", ""))}
-        text = self.vanilla.from_llm(move, slots, history or [])
+        text = self.vanilla.from_llm(move, slots, history or [], thought)
         if text:
-            return self.rewrite(text, target, move, "llm", guidelines, recent)
+            return self.rewrite(text, target, move, "llm", guidelines, recent, thought)
         # Offline: try the template's vanilla sentences in random order, keep the first one that hits the level.
         options = [fill_slots(v, slots) for v in move.vanilla] or [move.intent]
         self.rng.shuffle(options)
         best: tuple | None = None
         for option in options:
-            result = self.rewrite(option, target, move, "template", guidelines, recent)
+            result = self.rewrite(option, target, move, "template", guidelines, recent, thought)
             repeated = sum(normalize(s) in recent for s in sentences(result.text))
             key = (abs(result.level - target), repeated, abs(result.score - band_center(target)))
             if best is None or key < best[0]:

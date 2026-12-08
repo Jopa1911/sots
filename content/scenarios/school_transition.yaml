@@ -1,0 +1,80 @@
+# Scenario 3: a father is angry that his son's grades are too low for the academic-track school.
+# A concrete situation from TPCC (Hallmen et al., 2026; https://github.com/saveli/tpcc): in many of the corpus
+# conversations a father talks to the class teacher about Emil's transition to secondary school. Translated from
+# German into English and adapted to a phone call; the facts below follow the corpus conversations.
+# License of the adapted situation: CC BY-NC-SA 4.0, like TPCC.
+
+id: school_transition
+title: "Not good enough for the academic track"
+description: >
+  A father calls the class teacher of his son Emil, who is in fourth grade. Emil's grades are currently too low
+  for the academic-track secondary school. The father says that Emil knows everything at home, that the family
+  practises with him every day, and that the school is not teaching the children properly.
+
+parent:
+  name: "Mr. Brandt"
+  relation: "father"
+  child: "Emil"
+  temperament: "direct and frustrated; convinced the problem is the school, not Emil"
+  hidden_need: "He is afraid that without the academic track Emil will never get to university."
+
+slots:
+  parent_name: "Mr. Brandt"
+  relation: "father"
+  child: "Emil"
+  issue: "Emil's grades being too low for the academic track"
+  issue_short: "Emil and the academic track"
+  main_issue_noun: "the recommendation"
+  main_complaint_short: "the school is not giving Emil a fair chance"
+  demand: "tell me what the school will do so that Emil can still make it to the academic track"
+  escalation: "talk to the principal about this"
+  hidden_need_text: "Without the academic track I am afraid Emil will never get to university, and all our practising counts for nothing."
+  next_step_time: "at the meeting"
+
+details:
+  - "We practise with Emil every afternoon, and my wife practises with him in the evening."
+  - "We even go through the times tables in the car."
+  - "At home he knows everything, he is sure of himself."
+  - "Now he got only a 4 on the reading test again, that is barely a pass."
+  - "The school writes a test every single week. The pressure comes from the school, not from us."
+
+complaints:
+  - id: school_not_teaching
+    text: "The school is not teaching Emil properly, so his grades are too low for the academic track."
+    say: "At home Emil knows everything, so I do not understand why it does not work at school."
+    condition: "a concrete plan for how Emil can still reach the academic track"
+    main: true
+    ack_keywords: [academic track, the recommendation, his grades, emils grades, the transition, at home he knows,
+      knows everything at home, practise with him, practice with him, reading test, the school is to blame,
+      not working at school, frustrated about emil, worried about emil]
+    resolve_keywords: [support plan, reading support, extra reading, reading practice, practise reading, reading time,
+      look at his tests together, go through his tests, go through the tests, review his tests, meet again,
+      other routes, other ways to university, another path, other paths, observe him in class, watch him in class,
+      check in, extra help, tutoring]
+  - id: too_much_pressure
+    text: "The school puts too much pressure on Emil with a test every week."
+    say: "The school writes test after test every week. The pressure comes from the school, not from us."
+    condition: "the school to take some of the pressure off Emil"
+    main: false
+    ack_keywords: [pressure, stress, stressed, nervous, anxious, test every week, test after test, too many tests,
+      afraid of tests, worried before tests]
+    resolve_keywords: [less pressure, take the pressure off, take some pressure off, one test at a time, practice test,
+      prepare him for tests, prepare him for the test, praise, encourage him, talk to emil, tell emil,
+      not the only way, other ways to university]
+
+anger:
+  initial: 7.0          # 0-10
+  sensitivity: 1.0      # 1.0 = average parent, 0.5 = stubborn parent
+  hang_up_threshold: 9.0
+  hang_up_turns: 2
+  resolve_threshold: 3.0
+
+limits:
+  max_turns: 16
+
+# Words that keep the conversation on topic (focus guard).
+topic_keywords: [emil, son, child, kid, boy, grade, grades, recommendation, transition, academic, track, secondary,
+  school, test, tests, exam, exams, reading, read, write, writing, spelling, practise, practice, practising, homework,
+  pressure, stress, nervous, anxious, marks, mark, results, report, university, future, teacher, class, lesson, lessons,
+  meeting, principal, support, help, plan, praise, parent, wife, home, times, tables, fourth, grade, study, learn,
+  learning, tutor, tutoring, progress, path, route, routes]

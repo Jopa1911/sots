@@ -1,6 +1,8 @@
 # Conversation template (obrazac razgovora) for the angry-parent phone call.
 #
-# 1. FLOW:    `policy` picks the parent's next move from the conversation state; the first matching rule wins.
+# 1. FLOW:    the parent's next move is picked from the conversation state; the first matching rule wins.
+#             `policy` is the main mode (the parent's anger changes and also changes the flow);
+#             `policy_fixed` is the first stage (fixed anger: the flow follows only what the teacher says).
 # 2. CONTENT: each move has rough `guidelines` for a language model and neutral `vanilla` sentences without one.
 # 3. ANGER:   the neutral sentence is rewritten for the target anger level 1-5
 #             (`harsh` = move-specific additions; `generic_harsh`, `openers`, `rewrite_rules` = shared).
@@ -310,6 +312,32 @@ policy:
   - {when: {anger_gte: 6}, move: DEMAND_ACTION}
   - {when: {details_left_gte: 1}, move: ELABORATE_COMPLAINT}
   - {when: {}, move: ASK_FOR_PLAN}
+
+# First stage (ANGER_MODE=fixed): the parent's anger stays at the chosen level, so the flow depends only on the
+# content of the teacher's turns: was the complaint heard, was a concrete proposal made, did the teacher stay calm.
+policy_fixed:
+  - {when: {outcome: hung_up}, move: HANG_UP}
+  - {when: {outcome: resolved}, move: CLOSE_CALL}
+  - {when: {outcome: timeout}, move: END_UNRESOLVED}
+  - {when: {turn: 0}, move: OPEN_COMPLAINT}
+  - {when: {off_topic: true}, move: REDIRECT_TO_TOPIC}
+  - {when: {lost_head: true}, move: THREATEN_ESCALATION}
+  - {when: {strategies_has: A1}, move: REJECT_RULES}
+  - {when: {strategies_has_any: [A2, A3]}, move: ACCUSE}
+  - {when: {proposal: accepted, open_complaints: 0}, move: ACCEPT_PROPOSAL}
+  - {when: {proposal: accepted}, move: CONDITIONAL_ACCEPT}
+  - {when: {proposal: rejected}, move: REJECT_PROPOSAL}
+  - {when: {proposal: vague}, move: ASK_FOR_PLAN}
+  - {when: {open_complaints: 0}, move: CONFIRM_AGREEMENT}
+  - {when: {strategies_has: S7, main_acknowledged: false}, move: REJECT_EXPLANATION}
+  - {when: {ignored_gte: 2}, move: REPEAT_COMPLAINT}
+  - {when: {strategies_has: S1, hidden_need_revealed: false, main_acknowledged: true, details_revealed_gte: 1}, move: REVEAL_HIDDEN_NEED}
+  - {when: {strategies_has: S1, details_left_gte: 1}, move: ELABORATE_COMPLAINT}
+  - {when: {unraised_complaints_gte: 1, main_acknowledged: true}, move: RAISE_COMPLAINT}
+  - {when: {strategies_has_any: [S2, S3, S5]}, move: ACKNOWLEDGE_PARTIALLY}
+  - {when: {main_acknowledged: true}, move: ASK_FOR_PLAN}
+  - {when: {details_left_gte: 1}, move: ELABORATE_COMPLAINT}
+  - {when: {}, move: DEMAND_ACTION}
 
 # ANGER: shared material for rewriting a neutral sentence into a harsher one.
 generic_harsh:

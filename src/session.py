@@ -1,13 +1,17 @@
 """One practice conversation: the per-turn pipeline that connects all layers.
 
+The parent's anger changes with the teacher's strategies (ANGER_MODE=dynamic, the main mode; anger_model.py, deltas
+calibrated on ESConv). With ANGER_MODE=fixed (the first stage of the project) the anger stays at the chosen level 1-5
+and the flow follows only the content of the teacher's turns.
+
 For every teacher turn:
- 1. classify the teacher's strategies (S1-S8, A1-A3)          -> classifier.py
+ 1. classify the teacher's sentences (S1-S8, A1-A3, technique) -> classifier.py (language model or rules)
  2. keep the focus: is the turn about the complaint?          -> focus.py
- 3. measure the teacher's anger (layer 3)                     -> anger_meter.py
+ 3. measure the teacher's anger in every sentence (layer 3)   -> anger_meter.py, teacher_skills.py
  4. update the complaints (acknowledged, resolved, proposal)
- 5. update the parent's anger (layer 2)                       -> anger_model.py
+ 5. the parent's anger (layer 2): updated, or fixed           -> anger_model.py
  6. check the end of the call (resolved, hung up, timeout)
- 7. choose the parent's next move (layer 1: flow)             -> template.py
+ 7. choose the parent's next move (layer 1: flow)             -> planner.py, template.py
  8. write the move: guidelines -> vanilla -> harsh -> check   -> generator.py
  9. log everything for the evaluator (role 2)                 -> evaluator.py
 """
@@ -28,10 +32,12 @@ from .classifier import get_classifier
 from .config import LOGS_DIR, Settings
 from .focus import FocusGuard
 from .generator import AngerPipeline, GenerationResult
-from .levels import level_for
+from .levels import band_center, level_for
 from .llm import get_llm
+from .planner import get_planner
 from .scenario import Complaint, Scenario, load_scenario
 from .strategies import CALMING, ESCALATING
+from .teacher_skills import TeacherSkills
 from .template import ConversationTemplate
 from .textutil import has_phrase, normalize
 
@@ -67,6 +73,14 @@ class TurnRecord:
     focus_reason: str
     teacher_anger: float
     teacher_anger_level: int
+    teacher_sentences: list
+    lost_head: bool
+    mindful: bool
+    confident: bool
+    unsure: bool
+    techniques: list[str]
+    phase: str
+    skill_notes: list[str]
     anger_before: float
     anger_after: float
     anger_components: list
@@ -76,6 +90,8 @@ class TurnRecord:
     ignored: int
     move: str
     policy_rule: int
+    planner: str
+    thought: str
     target_level: int
     guidelines: str
     vanilla: str
@@ -83,6 +99,7 @@ class TurnRecord:
     parent_text: str
     parent_score: float
     parent_level: int
+    parent_sentence_levels: list[int]
     rewrite_source: str
     outcome: str | None
     candidates: list = field(default_factory=list)
@@ -95,11 +112,18 @@ class Session:
     def __init__(self, scenario: Scenario | str = "bad_grade", settings: Settings | None = None, *,
                  template: ConversationTemplate | None = None, llm=None, classifier=None, meter=None,
                  pipeline: AngerPipeline | None = None, initial_anger: float | None = None,
-                 sensitivity: float | None = None, seed: int | None = None, use_llm: bool = True):
+                 sensitivity: float | None = None, seed: int | None = None, use_llm: bool = True,
+                 anger_mode: str | None = None, fixed_level: int | None = None, planner=None):
         settings = dataclasses.replace(settings) if settings else Settings.from_env()
         if seed is not None:
             settings.seed = seed
+        if anger_mode:
+            settings.anger_mode = anger_mode
+        if fixed_level is not None:
+            settings.fixed_level = int(fixed_level)
         self.settings = settings
+        self.anger_mode = "dynamic" if settings.anger_mode == "dynamic" else "fixed"
+        self.fixed_level = min(5, max(1, int(settings.fixed_level)))
         self.scenario = load_scenario(scenario) if isinstance(scenario, (str, Path)) else scenario
         self.template = template or ConversationTemplate.load()
         self.rng = random.Random(settings.seed)
@@ -117,11 +141,18 @@ class Session:
                 self.llm = None
 
         self.classifier = classifier or get_classifier(settings, self.llm)
+        if hasattr(self.classifier, "set_complaints"):          # the language model also tracks the complaints
+            self.classifier.set_complaints(self.scenario.complaints)
         self.meter = meter or get_meter(settings, self.llm)
         self.focus = FocusGuard(self.scenario)
         self.pipeline = pipeline or AngerPipeline(self.template, self.scenario, settings, self.llm, rewriter_llm,
                                                   meter=self.meter, focus=self.focus, rng=self.rng)
+        self.planner = planner or get_planner(settings, self.template, self.llm,
+                                              self.scenario.parent.get("name", "the parent"))
+        self.skills = TeacherSkills(self.classifier, teacher_threshold=settings.teacher_anger_threshold)
 
+        if self.anger_mode == "fixed":
+            initial_anger = band_center(self.fixed_level)
         self.initial_anger = float(self.scenario.initial_anger if initial_anger is None else initial_anger)
         self.sensitivity = float(self.scenario.sensitivity if sensitivity is None else sensitivity)
         self.anger = self.initial_anger
@@ -131,6 +162,9 @@ class Session:
         self.hidden_need_revealed = False
         self.ignored = 0
         self.high_anger_turns = 0
+        self.escalation_turns = 0
+        self.lost_head = False
+        self.phase = ""
         self.turn = 0
         self.outcome: str | None = None
         self.history: list[dict] = []
@@ -178,7 +212,18 @@ class Session:
             "details_revealed": self.details_revealed,
             "hidden_need_revealed": self.hidden_need_revealed,
             "ignored": self.ignored,
+            "lost_head": self.lost_head,
         }
+
+    def goal(self) -> str:
+        """The parent's goal for the ProCoT planner: every complaint and what would settle it."""
+        return "; ".join(f"{c.complaint.text} (wants: {c.complaint.condition})" for c in self.complaints)
+
+    def _realize(self, move: str, thought: str = "") -> GenerationResult:
+        if self.anger_mode == "fixed":
+            return self.pipeline.realize(move, self.anger, self.slots(), self.history, level=self.fixed_level,
+                                         clip=False, thought=thought)
+        return self.pipeline.realize(move, self.anger, self.slots(), self.history, thought=thought)
 
     def _apply_effects(self, move_name: str) -> None:
         effects = self.template.move(move_name).effects
@@ -195,31 +240,36 @@ class Session:
     def start(self) -> GenerationResult:
         """The parent opens the call."""
         if self.opening is None:
-            move, _ = self.template.choose_move(self.policy_state())
-            self.opening = self.pipeline.realize(move, self.anger, self.slots(), self.history)
+            move, _ = self.template.choose_move(self.policy_state(), self.anger_mode)
+            self.opening = self._realize(move)
             self._apply_effects(move)
             self.history.append({"role": "parent", "text": self.opening.text})
         return self.opening
 
-    def _update_complaints(self, text: str, labels: list[str], anger: float, off_topic: bool):
+    def _update_complaints(self, text: str, labels: list[str], anger: float, off_topic: bool,
+                           mentions: dict | None = None):
+        """Keywords of the scenario, or the language model's reading of the turn (`mentions`)."""
         if off_topic:
             return [], [], "none"
         norm = normalize(text)
+        mentions = mentions or {}
         escalating = any(label in ESCALATING for label in labels)
         acknowledged, resolved = [], []
         if not escalating and ACK_STRATEGIES & set(labels):
             for cs in self.complaints:
                 if not cs.acknowledged and not cs.resolved and \
-                        any(has_phrase(norm, k) for k in cs.complaint.ack_keywords):
+                        (any(has_phrase(norm, k) for k in cs.complaint.ack_keywords) or
+                         mentions.get(cs.complaint.id) in {"acknowledged", "proposal"}):
                     cs.acknowledged, cs.raised, cs.ack_turn = True, True, self.turn
                     acknowledged.append(cs.complaint.id)
         proposal = "none"
         if "S6" in labels and not escalating:
             matched = [cs for cs in self.complaints
-                       if not cs.resolved and any(has_phrase(norm, k) for k in cs.complaint.resolve_keywords)]
+                       if not cs.resolved and (any(has_phrase(norm, k) for k in cs.complaint.resolve_keywords) or
+                                               mentions.get(cs.complaint.id) == "proposal")]
             if not matched:
                 proposal = "vague"
-            elif anger > 5:
+            elif self.anger_mode == "dynamic" and anger > 5:
                 proposal = "rejected"
             else:
                 ready = [cs for cs in matched if cs.acknowledged or not cs.raised]
@@ -229,17 +279,25 @@ class Session:
                 proposal = "accepted" if ready else "rejected"
         return acknowledged, resolved, proposal
 
-    def _check_end(self) -> None:
+    def _check_end(self, escalated: bool) -> None:
         anger_cfg = self.scenario.anger
-        if self.anger >= float(anger_cfg.get("hang_up_threshold", 9.0)):
-            self.high_anger_turns += 1
-        else:
-            self.high_anger_turns = 0
+        hang_up_turns = int(anger_cfg.get("hang_up_turns", 2))
         minutes = (time.monotonic() - self.started) / 60
-        if self.high_anger_turns >= int(anger_cfg.get("hang_up_turns", 2)):
+        if self.anger_mode == "fixed":
+            # Fixed anger: the parent hangs up when the teacher escalates or loses their head two turns in a row.
+            self.escalation_turns = self.escalation_turns + 1 if escalated else 0
+            hung_up = self.escalation_turns >= hang_up_turns
+            calm_enough = True
+        else:
+            if self.anger >= float(anger_cfg.get("hang_up_threshold", 9.0)):
+                self.high_anger_turns += 1
+            else:
+                self.high_anger_turns = 0
+            hung_up = self.high_anger_turns >= hang_up_turns
+            calm_enough = self.anger <= float(anger_cfg.get("resolve_threshold", 3.0))
+        if hung_up:
             self.outcome = "hung_up"
-        elif all(c.resolved for c in self.complaints) and \
-                self.anger <= float(anger_cfg.get("resolve_threshold", 3.0)):
+        elif all(c.resolved for c in self.complaints) and calm_enough:
             self.outcome = "resolved"
         elif self.turn >= self.scenario.max_turns or (self.settings.max_minutes > 0 and
                                                       minutes >= self.settings.max_minutes):
@@ -266,17 +324,26 @@ class Session:
 
         reading = self.meter.measure(text)
         anger_before = self.anger
-        acknowledged, resolved, proposal = self._update_complaints(text, labels, anger_before, off_topic)
+        acknowledged, resolved, proposal = self._update_complaints(text, labels, anger_before, off_topic,
+                                                                   classification.complaints)
+        skills = self.skills.analyse(reading, labels, off_topic, self.turn, self.phase, proposal)
+        self.phase, self.lost_head = skills.phase, skills.lost_head
         engaged = bool(set(labels) & set(CALMING)) or bool(acknowledged or resolved)
         self.ignored = 0 if engaged else self.ignored + 1
 
-        update = self.model.update(anger_before, [x for x in labels if x != "OFF"], reading.score,
-                                   off_topic=off_topic, ignored_turns=self.ignored)
-        self.anger = update.after
-        self._check_end()
+        if self.anger_mode == "dynamic":
+            update = self.model.update(anger_before, [x for x in labels if x != "OFF"], reading.score,
+                                       off_topic=off_topic, ignored_turns=self.ignored)
+            self.anger, components = update.after, update.components
+        else:
+            components = []
+        escalated = skills.lost_head or bool({"A2", "A3"} & set(labels))
+        self._check_end(escalated)
 
-        move, rule = self.template.choose_move(self.policy_state(labels, primary, proposal, off_topic))
-        result = self.pipeline.realize(move, self.anger, self.slots(), self.history)
+        plan = self.planner.plan(self.policy_state(labels, primary, proposal, off_topic), self.anger_mode,
+                                 self.history, self.goal())
+        move = plan.move
+        result = self._realize(move, plan.thought)
         self._apply_effects(move)
         self.history.append({"role": "parent", "text": result.text})
 
@@ -284,12 +351,17 @@ class Session:
             turn=self.turn, teacher_text=text, labels=labels, primary=primary,
             classifier_source=classification.source, off_topic=off_topic, injection=focus.injection,
             focus_reason=focus.reason, teacher_anger=reading.score, teacher_anger_level=reading.level,
-            anger_before=anger_before, anger_after=self.anger, anger_components=update.components,
+            teacher_sentences=[asdict(x) for x in skills.sentences], lost_head=skills.lost_head,
+            mindful=skills.mindful, confident=skills.confident, unsure=skills.unsure,
+            techniques=skills.techniques, phase=skills.phase,
+            skill_notes=skills.notes,
+            anger_before=anger_before, anger_after=self.anger, anger_components=components,
             acknowledged=acknowledged, resolved=resolved, proposal=proposal, ignored=self.ignored,
-            move=move, policy_rule=rule, target_level=result.target_level, guidelines=result.guidelines,
+            move=move, policy_rule=plan.rule, planner=plan.source, thought=plan.thought,
+            target_level=result.target_level, guidelines=result.guidelines,
             vanilla=result.vanilla, vanilla_source=result.vanilla_source, parent_text=result.text,
-            parent_score=result.score, parent_level=result.level, rewrite_source=result.source,
-            outcome=self.outcome,
+            parent_score=result.score, parent_level=result.level, parent_sentence_levels=result.sentence_levels,
+            rewrite_source=result.source, outcome=self.outcome,
             candidates=[{"text": c.text, "source": c.source, "score": c.score, "level": c.level,
                          "ok": c.acceptable, "notes": c.notes} for c in result.candidates],
         )
@@ -309,6 +381,8 @@ class Session:
             "scenario": self.scenario.id,
             "started_at": self.started_at,
             "settings": self.settings.public_dict(),
+            "anger_mode": self.anger_mode,
+            "fixed_level": self.fixed_level if self.anger_mode == "fixed" else None,
             "initial_anger": self.initial_anger,
             "sensitivity": self.sensitivity,
             "opening": self.opening.to_dict() if self.opening else None,

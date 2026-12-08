@@ -1,0 +1,668 @@
+{
+  "source": "TPCC (Hallmen et al., 2026), sample translated into English",
+  "classifier": "rules",
+  "techniques": {
+    "sentences": 154,
+    "main": {
+      "accuracy": 0.519,
+      "macro_f1": 0.525,
+      "per_class": {
+        "Verbalizing": {
+          "precision": 0.933,
+          "recall": 0.255,
+          "f1": 0.4,
+          "n": 55
+        },
+        "Paraphrasing": {
+          "precision": 0.812,
+          "recall": 0.433,
+          "f1": 0.565,
+          "n": 30
+        },
+        "Structuring": {
+          "precision": 0.824,
+          "recall": 0.467,
+          "f1": 0.596,
+          "n": 30
+        },
+        "none": {
+          "precision": 0.368,
+          "recall": 1.0,
+          "f1": 0.538,
+          "n": 39
+        }
+      },
+      "confusion": {
+        "Verbalizing": {
+          "Verbalizing": 14,
+          "Paraphrasing": 2,
+          "none": 39
+        },
+        "Paraphrasing": {
+          "none": 13,
+          "Paraphrasing": 13,
+          "Structuring": 3,
+          "Verbalizing": 1
+        },
+        "Structuring": {
+          "Structuring": 14,
+          "none": 15,
+          "Paraphrasing": 1
+        },
+        "none": {
+          "none": 39
+        }
+      }
+    },
+    "strict_tpcc": {
+      "accuracy": 0.461,
+      "macro_f1": 0.489,
+      "per_class": {
+        "Verbalizing": {
+          "precision": 0.933,
+          "recall": 0.219,
+          "f1": 0.354,
+          "n": 64
+        },
+        "Paraphrasing": {
+          "precision": 0.812,
+          "recall": 0.433,
+          "f1": 0.565,
+          "n": 30
+        },
+        "Structuring": {
+          "precision": 0.824,
+          "recall": 0.467,
+          "f1": 0.596,
+          "n": 30
+        },
+        "none": {
+          "precision": 0.283,
+          "recall": 1.0,
+          "f1": 0.441,
+          "n": 30
+        }
+      },
+      "confusion": {
+        "Verbalizing": {
+          "Verbalizing": 14,
+          "Paraphrasing": 2,
+          "none": 48
+        },
+        "Paraphrasing": {
+          "none": 13,
+          "Paraphrasing": 13,
+          "Structuring": 3,
+          "Verbalizing": 1
+        },
+        "Structuring": {
+          "Structuring": 14,
+          "none": 15,
+          "Paraphrasing": 1
+        },
+        "none": {
+          "none": 30
+        }
+      }
+    },
+    "held_out": {
+      "note": "conversations with even ids; new patterns were written only from the odd ones",
+      "accuracy": 0.581,
+      "macro_f1": 0.572,
+      "per_class": {
+        "Verbalizing": {
+          "precision": 1.0,
+          "recall": 0.333,
+          "f1": 0.5,
+          "n": 24
+        },
+        "Paraphrasing": {
+          "precision": 1.0,
+          "recall": 0.538,
+          "f1": 0.7,
+          "n": 13
+        },
+        "Structuring": {
+          "precision": 0.714,
+          "recall": 0.357,
+          "f1": 0.476,
+          "n": 14
+        },
+        "none": {
+          "precision": 0.442,
+          "recall": 1.0,
+          "f1": 0.613,
+          "n": 23
+        }
+      },
+      "confusion": {
+        "Verbalizing": {
+          "Verbalizing": 8,
+          "none": 16
+        },
+        "Paraphrasing": {
+          "none": 4,
+          "Paraphrasing": 7,
+          "Structuring": 2
+        },
+        "Structuring": {
+          "none": 9,
+          "Structuring": 5
+        },
+        "none": {
+          "none": 23
+        }
+      }
+    },
+    "verbalizing_by_subtype": {
+      "Statement": {
+        "n": 20,
+        "found_as_verbalizing": 13
+      },
+      "Clarifying question": {
+        "n": 15,
+        "found_as_verbalizing": 1
+      },
+      "Further question": {
+        "n": 20,
+        "found_as_verbalizing": 0
+      },
+      "Undefined attention reaction": {
+        "n": 9,
+        "found_as_verbalizing": 0
+      }
+    },
+    "misses": [
+      {
+        "id": "003-285",
+        "gold": "Verbalizing",
+        "predicted": "Paraphrasing",
+        "en": "So, am I understanding you correctly."
+      },
+      {
+        "id": "036-249",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "So from your point of view I can already say that I see this situation weighs on you and that it is definitely a difficult point for you."
+      },
+      {
+        "id": "059-714",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "I am very grateful for all your commitment."
+      },
+      {
+        "id": "015-524",
+        "gold": "Verbalizing",
+        "predicted": "Paraphrasing",
+        "en": "So I am hearing from you that this might have something to do with fear."
+      },
+      {
+        "id": "026-39",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "I am glad to hear that!"
+      },
+      {
+        "id": "013-214",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "And I have the feeling that Emil is under a lot of pressure."
+      },
+      {
+        "id": "028-119",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "I am really sorry that this happened."
+      },
+      {
+        "id": "016-314",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Is that an acceptable way forward for you?"
+      },
+      {
+        "id": "015-139",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Is that right?"
+      },
+      {
+        "id": "012-334",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Have you noticed anything unusual here?"
+      },
+      {
+        "id": "012-204",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Do you feel that the length of the words in the stories might be causing a difficulty?"
+      },
+      {
+        "id": "039-104",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "So he shows this behaviour at home as well?"
+      },
+      {
+        "id": "059-234",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "And it is no longer important to you that Samara learns to swim?"
+      },
+      {
+        "id": "052-34",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Julian is a very intelligent and curious pupil; do you see it that way too?"
+      },
+      {
+        "id": "011-739",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Is that okay for you?"
+      },
+      {
+        "id": "020-109",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Do you read and write a lot with David?"
+      },
+      {
+        "id": "012-244",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Does David do that at home too?"
+      },
+      {
+        "id": "059-594",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Do you feel a bit more confident about the safety now, or still not?"
+      },
+      {
+        "id": "022-264",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Would you agree with that?"
+      },
+      {
+        "id": "030-69",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Did Michl tell you anything else?"
+      },
+      {
+        "id": "049-224",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "And that is the feeling you want?"
+      },
+      {
+        "id": "043-124",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "How does that work for him?"
+      },
+      {
+        "id": "017-384",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Yes, and what would you wish for, so that things get a bit better and the family atmosphere does not suffer so much?"
+      },
+      {
+        "id": "035-119",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Or why he locked me in?"
+      },
+      {
+        "id": "036-309",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Do you see it that way too?"
+      },
+      {
+        "id": "028-54",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "I hope that is not a problem for you."
+      },
+      {
+        "id": "009-379",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Is the transition to secondary school a big topic for you?"
+      },
+      {
+        "id": "037-159",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Would you perhaps have a suggestion yourself about what consequence would be appropriate in this situation?"
+      },
+      {
+        "id": "059-589",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "How would that make you feel?"
+      },
+      {
+        "id": "035-274",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Would you perhaps be willing to talk to Michel about it again at home?"
+      },
+      {
+        "id": "043-54",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "What exactly did Michl tell you about the incident?"
+      },
+      {
+        "id": "039-134",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Do you feel he understands why he should not play pranks on others?"
+      },
+      {
+        "id": "009-204",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "So what feelings are attached to the topic of school at home at the moment?"
+      },
+      {
+        "id": "010-84",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Would you be willing to tell me in which situations you notice this most?"
+      },
+      {
+        "id": "021-79",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "What news do you have?"
+      },
+      {
+        "id": "039-209",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Do you have any other questions?"
+      },
+      {
+        "id": "010-39",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "What would you like to tell me?"
+      },
+      {
+        "id": "009-199",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "How is school being handled at home at the moment?"
+      },
+      {
+        "id": "049-424",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "What do you think of this suggestion?"
+      },
+      {
+        "id": "020-179",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "Is there perhaps a chance that one of your other children would agree to read a short story with him?"
+      },
+      {
+        "id": "031-229",
+        "gold": "Verbalizing",
+        "predicted": "none",
+        "en": "So do you know how he feels about it?"
+      },
+      {
+        "id": "003-320",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "In your view, and then he gets worse marks at school?"
+      },
+      {
+        "id": "024-304",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "Regular practice is meant to improve David's reading and spelling."
+      },
+      {
+        "id": "024-299",
+        "gold": "Paraphrasing",
+        "predicted": "Structuring",
+        "en": "He can first read it together with you and then on his own."
+      },
+      {
+        "id": "048-94",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "Neither you nor your son understand how this grade came about."
+      },
+      {
+        "id": "053-509",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "Maybe you can suggest how we should proceed now?"
+      },
+      {
+        "id": "027-659",
+        "gold": "Paraphrasing",
+        "predicted": "Structuring",
+        "en": "Let me sum up once more, Mrs. Svensson."
+      },
+      {
+        "id": "016-89",
+        "gold": "Paraphrasing",
+        "predicted": "Structuring",
+        "en": "So you have come to me so that in the next half hour we can discuss the next steps for your son's reading development, do I see that correctly?"
+      },
+      {
+        "id": "042-464",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "Yes, then perhaps we leave it for now that you think it over, that you look at it more closely with Michel, especially in German, and then in two or three weeks we can talk on the phone again, see how everything has developed and check where things stand, okay?"
+      },
+      {
+        "id": "059-244",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "Okay, you think yourself that it would make sense, but that it is too dangerous at school."
+      },
+      {
+        "id": "053-349",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "So in the second term you will get grades, right?"
+      },
+      {
+        "id": "031-244",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "So your father is not around much at home?"
+      },
+      {
+        "id": "053-409",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "So she should not do her homework together with Luisa."
+      },
+      {
+        "id": "033-189",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "So it does not bother you at home, but you agree with me that his behaviour is not appropriate at school."
+      },
+      {
+        "id": "007-159",
+        "gold": "Paraphrasing",
+        "predicted": "Verbalizing",
+        "en": "Okay, so I am hearing that you are very worried about Emil, especially now with the transition, because it is already February and the transition is in May."
+      },
+      {
+        "id": "013-519",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "You will talk to Emil again."
+      },
+      {
+        "id": "053-579",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "Right, just making sure that it really happens at home."
+      },
+      {
+        "id": "010-164",
+        "gold": "Paraphrasing",
+        "predicted": "none",
+        "en": "I am also glad to hear that you read books with him that match his interests."
+      },
+      {
+        "id": "026-264",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Right, you could for example ask David how he reads at school and ask him to show you."
+      },
+      {
+        "id": "032-224",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Do you think that would suit Michl?"
+      },
+      {
+        "id": "008-284",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "I would like to watch this in class for a few more weeks and see how it develops."
+      },
+      {
+        "id": "033-109",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Are there sometimes consequences for Michl when he does not follow the rules at home?"
+      },
+      {
+        "id": "032-179",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Still, we should agree on a suitable consequence."
+      },
+      {
+        "id": "027-249",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Why do you think that Michel absolutely has to go to the academic track?"
+      },
+      {
+        "id": "031-149",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "That is why it is really good that we are talking about this today."
+      },
+      {
+        "id": "025-304",
+        "gold": "Structuring",
+        "predicted": "Paraphrasing",
+        "en": "Yes, you mentioned yourself earlier that we write a lot of tests at school."
+      },
+      {
+        "id": "008-214",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "I would suggest that I plan a few minutes of reading time in the morning circle, where every child can regularly practise reading aloud."
+      },
+      {
+        "id": "034-34",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "I am very glad you came to me with your concern, and I would like to take the next eight minutes to talk with you about it."
+      },
+      {
+        "id": "008-369",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "I would then contact you again in a few weeks, when I think enough time has passed to talk about how David is doing."
+      },
+      {
+        "id": "015-409",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "That we perhaps concentrate on this: okay, now we prepare for the next test, we prepare for the next test, and not the transition, the transition, the transition."
+      },
+      {
+        "id": "011-64",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Could you briefly tell me again what your concern is?"
+      },
+      {
+        "id": "032-139",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "How exactly do you deal with the pranks at home?"
+      },
+      {
+        "id": "011-264",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "Have you talked with him about this often?"
+      },
+      {
+        "id": "002-614",
+        "gold": "Structuring",
+        "predicted": "none",
+        "en": "One possible solution I would like to suggest is that we just think hypothetically about Emil going to the intermediate secondary school."
+      }
+    ]
+  },
+  "parent_anger_by_phase": {
+    "Beginning": {
+      "sentences": 12,
+      "mean_anger": 0.41,
+      "max_anger": 3.59,
+      "levels": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    "Informational": {
+      "sentences": 12,
+      "mean_anger": 0.41,
+      "max_anger": 3.59,
+      "levels": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    "Argumentative": {
+      "sentences": 12,
+      "mean_anger": 0.0,
+      "max_anger": 0.0,
+      "levels": {
+        "1": 12
+      }
+    },
+    "Decision-Making": {
+      "sentences": 12,
+      "mean_anger": 0.52,
+      "max_anger": 3.59,
+      "levels": {
+        "1": 10,
+        "2": 2
+      }
+    },
+    "Concluding": {
+      "sentences": 12,
+      "mean_anger": 0.52,
+      "max_anger": 3.59,
+      "levels": {
+        "1": 10,
+        "2": 2
+      }
+    }
+  }
+}

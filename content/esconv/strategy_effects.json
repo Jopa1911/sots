@@ -1,0 +1,120 @@
+{
+  "source": "ESConv (Liu et al., 2021), survey scores and helpfulness ratings of the help-seekers",
+  "talk_level": {
+    "talks": 1150,
+    "mean_relief": 1.99,
+    "effects": {
+      "S1": {
+        "effect": 0.424,
+        "ci95": [
+          -0.215,
+          1.007
+        ]
+      },
+      "S2": {
+        "effect": 0.426,
+        "ci95": [
+          -0.461,
+          1.364
+        ]
+      },
+      "S3": {
+        "effect": 1.154,
+        "ci95": [
+          0.285,
+          2.009
+        ]
+      },
+      "S4": {
+        "effect": 0.381,
+        "ci95": [
+          -0.387,
+          1.248
+        ]
+      },
+      "S5": {
+        "effect": 0.953,
+        "ci95": [
+          0.329,
+          1.56
+        ]
+      },
+      "S6": {
+        "effect": 0.156,
+        "ci95": [
+          -0.43,
+          0.752
+        ]
+      },
+      "S7": {
+        "effect": 0.452,
+        "ci95": [
+          -0.358,
+          1.203
+        ]
+      }
+    }
+  },
+  "turn_level": {
+    "ratings": 7678,
+    "effects": {
+      "S1": -0.08,
+      "S2": 0.025,
+      "S3": -0.009,
+      "S4": 0.03,
+      "S5": 0.015,
+      "S6": 0.016,
+      "S7": -0.033,
+      "S8": -0.058,
+      "position": 0.626
+    }
+  },
+  "deltas": {
+    "S1": {
+      "theory": -0.5,
+      "data": -0.55,
+      "used": -0.5
+    },
+    "S2": {
+      "theory": -1.0,
+      "data": -0.55,
+      "used": -0.75
+    },
+    "S3": {
+      "theory": -1.5,
+      "data": -1.5,
+      "used": -1.5
+    },
+    "S4": {
+      "theory": 0.0,
+      "data": -0.5,
+      "used": -0.25
+    },
+    "S5": {
+      "theory": -1.0,
+      "data": -1.24,
+      "used": -1.0
+    },
+    "S6": {
+      "theory": -1.0,
+      "data": -0.2,
+      "used": -0.5
+    },
+    "S7": {
+      "theory": -0.5,
+      "data": -0.59,
+      "used": -0.5
+    },
+    "S8": {
+      "theory": 0.0,
+      "data": 0.0,
+      "used": 0.0
+    }
+  },
+  "kept_from_theory": {
+    "S6 while anger > 5": 0.5,
+    "A1": 1.0,
+    "A2": 1.5,
+    "A3": 2.0
+  }
+}

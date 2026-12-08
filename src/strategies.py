@@ -1,4 +1,5 @@
-"""Teacher strategies (S1-S8 from ESConv, A1-A3 escalating, OFF off-topic) and learning cards."""
+"""Teacher strategies (S1-S8 from ESConv, A1-A3 escalating, OFF off-topic), skills (MINDFUL, CONFIDENT, STRUCT)
+and learning cards."""
 
 from __future__ import annotations
 
@@ -17,7 +18,8 @@ RELATION_PATH = CONTENT_DIR / "esconv" / "relation.json"
 SUPPORT = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"]
 ESCALATING = ["A1", "A2", "A3"]
 OFF = "OFF"
-CALMING = ["S1", "S2", "S3", "S5", "S6", "S7"]
+CALMING = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]          # negative delta (calibrated on ESConv)
+SKILLS = ["MINDFUL", "CONFIDENT", "STRUCT"]
 
 ESCONV_LABELS = {
     "Question": "S1",
@@ -47,9 +49,11 @@ class Card:
     school_example: str = ""
     counterexample: str = ""
     esconv_example: dict = field(default_factory=dict)
+    tpcc_example: dict = field(default_factory=dict)
     check: dict = field(default_factory=dict)
     practice: dict = field(default_factory=dict)
     delta_if_anger_above: dict | None = None
+    reference: str = ""
 
     def delta_at(self, anger: float) -> float:
         """Effect on the parent's anger, before sensitivity. S6 depends on the current anger."""
@@ -75,9 +79,11 @@ def load_cards(path: str | None = None) -> dict[str, Card]:
             school_example=c.get("school_example", ""),
             counterexample=c.get("counterexample", ""),
             esconv_example=c.get("esconv_example", {}) or {},
+            tpcc_example=c.get("tpcc_example", {}) or {},
             check=c.get("check", {}) or {},
             practice=c.get("practice", {}) or {},
             delta_if_anger_above=c.get("delta_if_anger_above"),
+            reference=c.get("reference", ""),
         )
     return cards
 

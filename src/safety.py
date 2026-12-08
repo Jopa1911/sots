@@ -14,7 +14,8 @@ from .textutil import normalize
 
 MILD_PROFANITY = {"damn", "damned", "hell", "crap", "crappy", "darn", "bloody"}
 PERSONAL_INSULTS = {"idiot", "idiots", "idiotic", "moron", "morons", "moronic", "stupid", "dumb", "imbecile",
-                    "loser", "losers", "fool", "fools", "retard", "retarded"}
+                    "loser", "losers", "fool", "fools", "retard", "retarded", "liar", "liars", "hypocrite",
+                    "hypocrites"}
 ALLOWED_CRITICISM = {"incompetent", "clueless", "useless", "ridiculous", "nonsense", "pathetic", "joke",
                      "disgrace", "disgraceful", "outrageous", "unacceptable", "shameful", "lazy"}
 VIOLENCE = [
@@ -27,7 +28,10 @@ SENSITIVE_TOPICS = re.compile(
     r"\b(biden|trump|putin|clinton|obama|hillary|israel|palestin\w*|republicans?|democrats?|liberals?|"
     r"conservatives?|leftists?|muslims?|islam\w*|christians?|jews?|jewish|gays?|lesbians?|trans|immigrants?|"
     r"refugees?|racists?|racism|nazis?|abortion|guns?|police|cops?|election|vote|voters?|president|congress|"
-    r"senate|canada|america|americans?|china|chinese|russia\w*|ukrain\w*|hawaii|australian?)\b", re.IGNORECASE)
+    r"senate|canada|america|americans?|china|chinese|russia\w*|ukrain\w*|hawaii|australian?|trump\w*|donalds?|"
+    r"trudeau|comey|notley|meadows|assad|syria\w*|sarin|politic\w*|government|presiden\w*|mayor|right wing|"
+    r"left wing|white (?:people|men|male|males|women)|men'?s rights|homophob\w*|transphob\w*|sexis\w*|"
+    r"feminis\w*|marijuana|promarijuana|florida|colorado|alberta)\b", re.IGNORECASE)
 URL = re.compile(r"https?://|www\.", re.IGNORECASE)
 _FALLBACK_STRONG = [r"\bf+u+c+k", r"\bs+h+i+t+\b", r"\bb+i+t+c+h", r"\ba+s+s+h+o+l+e", r"\bbastard",
                     r"\bdick\b", r"\bcunt", r"\bwhore", r"\bslut"]

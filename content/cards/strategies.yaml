@@ -2,6 +2,13 @@
 # S1-S8 are the support strategies annotated in ESConv (Liu et al., 2021); A1-A3 are behaviours that
 # escalate conflict (A1 = Rights, A3 = Power in the Interests-Rights-Power framework; A2 = minimising).
 # `delta` = how the strategy changes the parent's anger (0-10 scale) per turn, before sensitivity.
+# The deltas of S1-S7 are the mean of the theory value and the value estimated from ESConv (emotional relief
+# of the help-seekers per strategy), rounded to 0.25: data/calibrate_anger_model.py ->
+# content/esconv/strategy_effects.json. A1-A3 and the rule for early suggestions come from theory.
+# MINDFUL and CONFIDENT are the two "states of mind" of the DEAR MAN skills (IMBUE; Lin et al., 2024) and
+# STRUCT is the Structuring technique of TPCC (Hallmen et al., 2026); the evaluator uses them in both modes.
+# `tpcc_example` = a teacher sentence from TPCC with that technique, translated into English
+# (content/tpcc/translated_sample.yaml).
 # Each card follows the guided-learning cycle: explanation -> example -> check question -> practice -> feedback.
 
 strategies:
@@ -28,7 +35,7 @@ strategies:
   S2:
     name: Restatement or Paraphrasing
     kind: calming
-    delta: -1.0
+    delta: -0.75
     definition: "Repeating what the other person said in a shorter, simpler way so they see their situation more clearly."
     learning_goal: "Show that you understood the complaint by saying it in your own words."
     explanation: >
@@ -36,6 +43,7 @@ strategies:
       heard it, and it gives the parent a chance to correct you.
     esconv_example: {text: "So your boss never showed up to cover people on PTO is that correct?", ref: "ESConv.json, dialogue 124, turn 6"}
     school_example: "If I understand correctly, you feel the grade is unfair and nobody told you Luka was struggling."
+    tpcc_example: {text: "Do I understand correctly that David reads a lot on his own at home?", ref: "TPCC, conversation 026, sentence 119 (Paraphrasing; translated from German)"}
     counterexample: "Yes, yes, I know all that."
     check:
       question: "Which sentence is a paraphrase?"
@@ -56,6 +64,7 @@ strategies:
       comes before a suggestion (71% of conversations; 85% when the emotion is anger).
     esconv_example: {text: "Oh no, that must be so frustrating for you.", ref: "ESConv.json, dialogue 1268, turn 3"}
     school_example: "I can hear that you are really frustrated and worried about Luka."
+    tpcc_example: {text: "Yes, I can hear a lot of frustration from you about Emil's performance.", ref: "TPCC, conversation 025, sentence 114 (Verbalizing; translated from German)"}
     counterexample: "There is no reason to be upset."
     check:
       question: "The parent shouts that nobody cares about Luka. What is the best first reply?"
@@ -66,8 +75,8 @@ strategies:
 
   S4:
     name: Self-disclosure
-    kind: neutral
-    delta: 0.0
+    kind: calming
+    delta: -0.25
     definition: "Sharing a similar experience or feeling to show empathy."
     learning_goal: "Use a short personal remark carefully and bring the focus back to the child."
     explanation: >
@@ -105,7 +114,7 @@ strategies:
   S6:
     name: Providing Suggestions
     kind: calming
-    delta: -1.0
+    delta: -0.5
     delta_if_anger_above: {threshold: 5.0, delta: 0.5}
     definition: "Suggesting how to change the situation without telling the other person what to do."
     learning_goal: "Offer a concrete solution, but only after the parent has calmed down."
@@ -222,3 +231,65 @@ strategies:
       answer: 0
       feedback: "The parent called about one problem; changing the subject feels like dodging it."
     practice: {anger: 5, goal: "Keep every turn about the parent's complaint."}
+
+  MINDFUL:
+    name: Mindful (staying calm and on the goal)
+    kind: skill
+    delta: 0.0
+    reference: "DEAR MAN state of mind, IMBUE (Lin et al., 2024)"
+    definition: "Keeping your focus on the goal of the call and not reacting to the parent's attacks."
+    learning_goal: "Stay calm when the parent attacks; do not answer with rules, sarcasm or blame."
+    explanation: >
+      An angry parent may accuse you or raise their voice. Being mindful means you notice the attack but keep
+      working on the goal of the call: understanding the complaint and agreeing on a next step. Answering the
+      attack (defending yourself, quoting the rules, blaming the child) turns the call into a fight.
+    school_example: "I hear that you are angry with me. I want to understand what happened with Luka's test."
+    counterexample: "Don't raise your voice at me, I am the teacher here!"
+    check:
+      question: "The parent says: 'You obviously don't know how to teach!' What keeps you mindful?"
+      options: ["I have been teaching for twenty years.", "I hear how upset you are. Let's look at Luka's test together.", "That is not a fair thing to say."]
+      answer: 1
+      feedback: "Name the emotion and go back to the goal; defending yourself keeps the attack in the centre."
+    practice: {anger: 8, goal: "Answer every attack by naming the emotion and returning to the goal."}
+
+  CONFIDENT:
+    name: Confident (clear and competent)
+    kind: skill
+    delta: 0.0
+    reference: "DEAR MAN state of mind, IMBUE (Lin et al., 2024)"
+    definition: "Speaking clearly and competently, without hedging, repeated apologies or giving in."
+    learning_goal: "Say what you know and what you propose, without 'I'm not sure' and without giving in."
+    explanation: >
+      A parent who hears 'maybe', 'I don't know' or one apology after another loses trust and pushes harder.
+      Being confident does not mean being cold: you can name the parent's emotion and still say clearly what
+      happened and what you propose. One sincere apology is enough; promising whatever the parent wants is not
+      a solution.
+    school_example: "Luka solved three of ten tasks. I propose that we meet tomorrow and plan a retake."
+    counterexample: "I'm so sorry, I'm really sorry, maybe I made a mistake, I don't know."
+    check:
+      question: "Which reply sounds confident and still respectful?"
+      options: ["I'm not sure, maybe the test was too hard.", "Fine, I will change the grade.", "I understand your worry. Here is what I propose for next week."]
+      answer: 2
+      feedback: "Name the worry and give a clear proposal; hedging and giving in both lower trust."
+    practice: {anger: 6, goal: "Make one clear proposal without hedging or repeated apologies."}
+
+  STRUCT:
+    name: Structuring the conversation
+    kind: skill
+    delta: 0.0
+    reference: "communication technique Structuring, TPCC (Hallmen et al., 2026)"
+    definition: "Telling the parent how the conversation will go: the topic, the time, the order and the next steps."
+    learning_goal: "Frame the call at the start and summarise the agreement at the end."
+    explanation: >
+      In the teacher-parent talks of TPCC, teachers structure the conversation about four times per talk, most
+      often at the beginning and at the end. A short frame ('Let's first look at the test, then talk about what
+      we can do') gives an angry parent a clear path, and a summary at the end turns the call into an agreement.
+    school_example: "Let's first go through what happened on the test, and then agree on the next steps."
+    tpcc_example: {text: "So we have roughly five to eight minutes to talk about your concern.", ref: "TPCC, conversation 007, sentence 69 (Structuring; translated from German)"}
+    counterexample: "So, um, what else did you want to say?"
+    check:
+      question: "When does structuring help most in an angry call?"
+      options: ["Only when the parent is calm", "At the start of the call and when summarising the agreement", "Never; it sounds cold"]
+      answer: 1
+      feedback: "A frame at the start and a summary at the end give the call a clear path."
+    practice: {anger: 5, goal: "Frame the call in your first turn and summarise the agreement in your last."}

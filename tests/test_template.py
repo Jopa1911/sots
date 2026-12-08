@@ -45,6 +45,19 @@ def test_policy_flow(template):
     assert template.choose_move(base_state(ignored=2))[0] == "REPEAT_COMPLAINT"
 
 
+def test_fixed_policy_follows_content_not_anger(template):
+    def fixed(**kw):
+        return template.choose_move(base_state(**{"lost_head": False, **kw}), "fixed")[0]
+
+    assert fixed(lost_head=True) == "THREATEN_ESCALATION"
+    assert fixed(anger=9.5) != "THREATEN_ESCALATION"
+    assert fixed(strategies=["S1"], main_acknowledged=True) == "REVEAL_HIDDEN_NEED"
+    assert fixed(strategies=["S1"], main_acknowledged=False) == "ELABORATE_COMPLAINT"
+    assert fixed(proposal="vague", strategies=["S6"]) == "ASK_FOR_PLAN"
+    moves = template.candidate_moves(base_state(lost_head=False, strategies=["S1"]), "fixed")
+    assert moves[0][0] == template.choose_move(base_state(lost_head=False, strategies=["S1"]), "fixed")[0]
+
+
 def test_level_mapping():
     assert [level_for(a) for a in (0, 2, 3, 4, 5, 6, 7, 8, 9, 10)] == [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]
 

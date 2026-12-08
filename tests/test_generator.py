@@ -1,3 +1,4 @@
+import dataclasses
 import random
 import statistics
 
@@ -21,6 +22,19 @@ def test_rewrites_get_angrier_with_level(template, scenario, settings):
             scores[result.target_level].append(result.score)
     means = [statistics.mean(v) for _, v in sorted(scores.items())]
     assert means == sorted(means)
+
+
+def test_every_sentence_is_checked_and_sentiment_is_recorded(template, scenario, settings):
+    pipeline = AngerPipeline(template, scenario, settings, rng=random.Random(1))
+    result = pipeline.realize("DEMAND_ACTION", 0.0, slots_for(scenario), level=4, clip=False)
+    assert result.sentence_levels and max(result.sentence_levels) == result.level
+    if pipeline.sentiment.available:
+        assert result.sentiment is not None and result.vanilla_sentiment is not None
+        strict = AngerPipeline(template, scenario, dataclasses.replace(settings, sentiment_check=True),
+                               rng=random.Random(1))
+        candidate = strict.evaluate("I am so happy and grateful, thank you!", "test", template.move("DEMAND_ACTION"),
+                                    level=3, vanilla_sentiment=-0.5)
+        assert not candidate.sentiment_ok and not candidate.acceptable
 
 
 def test_rule_rewriter_levels(template):
